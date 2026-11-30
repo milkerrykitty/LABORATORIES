@@ -3,121 +3,135 @@ package lapa9;
 public class lapa9_2
 {
     static class Node {
-        int x, height = 1;
+        int value, height = 1;
         Node left, right;
 
-        Node(int x) {
-            this.x = x;
+        Node(int value) {
+            this.value = value;
         }
     }
     Node root;
-    int height(Node n) {
-        return n == null ? 0 : n.height;
+
+    int height(Node node) {
+        return node == null ? 0 : node.height;
     }
-    int balance(Node n) {
-        return n == null ? 0 : height(n.left) - height(n.right);
+
+    int balance(Node node) {
+        return node == null ? 0 : height(node.left) - height(node.right);
     }
-    void update(Node n) {
-        n.height = 1 + Math.max(height(n.left), height(n.right));
+
+    void updateHeight(Node node) {
+        node.height = 1 + Math.max(height(node.left), height(node.right));
     }
-    Node rotateRight(Node y) {
-        Node x = y.left;
-        y.left = x.right;
-        x.right = y;
-        update(y);
-        update(x);
-        return x;
+
+    Node rotateRight(Node top) {
+        Node newTop = top.left;
+        top.left = newTop.right;
+        newTop.right = top;
+        updateHeight(top);
+        updateHeight(newTop);
+        return newTop;
     }
-    Node rotateLeft(Node x) {
-        Node y = x.right;
-        x.right = y.left;
-        y.left = x;
-        update(x);
-        update(y);
-        return y;
+
+    Node rotateLeft(Node top) {
+        Node newTop = top.right;
+        top.right = newTop.left;
+        newTop.left = top;
+        updateHeight(top);
+        updateHeight(newTop);
+        return newTop;
     }
-    Node fix(Node n) {
-        update(n);
-        if (balance(n) > 1) {
-            if (balance(n.left) < 0)
-                n.left = rotateLeft(n.left);
-            return rotateRight(n);
+
+    Node rebalance(Node node) {
+        updateHeight(node);
+
+        if (balance(node) > 1) {
+            if (balance(node.left) < 0)
+                node.left = rotateLeft(node.left);
+            return rotateRight(node);
         }
 
-        if (balance(n) < -1) {
-            if (balance(n.right) > 0)
-                n.right = rotateRight(n.right);
-            return rotateLeft(n);
+        if (balance(node) < -1) {
+            if (balance(node.right) > 0)
+                node.right = rotateRight(node.right);
+            return rotateLeft(node);
         }
-        return n;
+        return node;
     }
-    public void insert(int x) {
-        root = insert(root, x);
-    }
-    Node insert(Node n, int x) {
-        if (n == null) return new Node(x);
 
-        if (x < n.x) n.left = insert(n.left, x);
-        else if (x > n.x) n.right = insert(n.right, x);
-        else return n;
-
-        return fix(n);
+    public void insert(int value) {
+        root = insert(root, value);
     }
-    public void delete(int x) {
-        root = delete(root, x);
-    }
-    Node delete(Node n, int x) {
-        if (n == null) return null;
 
-        if (x < n.x) n.left = delete(n.left, x);
-        else if (x > n.x) n.right = delete(n.right, x);
+    Node insert(Node node, int value) {
+        if (node == null) return new Node(value);
+
+        if (value < node.value) node.left = insert(node.left, value);
+        else if (value > node.value) node.right = insert(node.right, value);
+        else return node;
+
+        return rebalance(node);
+    }
+
+    public void delete(int value) {
+        root = delete(root, value);
+    }
+
+    Node delete(Node node, int value) {
+        if (node == null) return null;
+
+        if (value < node.value) node.left = delete(node.left, value);
+        else if (value > node.value) node.right = delete(node.right, value);
         else {
-            if (n.left == null) return n.right;
-            if (n.right == null) return n.left;
+            if (node.left == null) return node.right;
+            if (node.right == null) return node.left;
 
-            Node min = n.right;
-            while (min.left != null) min = min.left;
+            Node smallest = node.right;
+            while (smallest.left != null) smallest = smallest.left;
 
-            n.x = min.x;
-            n.right = delete(n.right, min.x);
+            node.value = smallest.value;
+            node.right = delete(node.right, smallest.value);
         }
 
-        return fix(n);
+        return rebalance(node);
     }
-    public boolean has(int x) {
-        Node n = root;
 
-        while (n != null) {
-            if (n.x == x) return true;
-            n = x < n.x ? n.left : n.right;
+    public boolean has(int value) {
+        Node node = root;
+
+        while (node != null) {
+            if (node.value == value) return true;
+            node = value < node.value ? node.left : node.right;
         }
 
         return false;
     }
-    public String next(int x) {
-        Node n = root;
-        Integer resultat = null;
 
-        while (n != null) {
-            if (n.x > x) {
-                resultat = n.x;
-                n = n.left;
-            } else n = n.right;
+    public String next(int value) {
+        Node node = root;
+        Integer found = null;
+
+        while (node != null) {
+            if (node.value > value) {
+                found = node.value;
+                node = node.left;
+            } else node = node.right;
         }
 
-        return resultat == null ? "none" : resultat.toString();
+        return found == null ? "none" : found.toString();
     }
-    public String prev(int x) {
-        Node n = root;
-        Integer resultat = null;
 
-        while (n != null) {
-            if (n.x < x) {
-                resultat = n.x;
-                n = n.right;
-            } else n = n.left;
+    public String prev(int value) {
+        Node node = root;
+        Integer found = null;
+
+        while (node != null) {
+            if (node.value < value) {
+                found = node.value;
+                node = node.right;
+            } else node = node.left;
         }
 
-        return resultat == null ? "none" : resultat.toString();
+        return found == null ? "none" : found.toString();
     }
 }
