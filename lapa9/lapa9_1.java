@@ -3,80 +3,80 @@ package lapa9;
 public class lapa9_1
 {
     static class Node {
-        int x;
+        int value;
         Node left, right;
 
-        Node(int x) {
-            this.x = x;
+        Node(int value) {
+            this.value = value;
         }
     }
     Node root;
 
-    public void insert(int x) {
-        root = insert(root, x);
+    public void insert(int value) {
+        root = insert(root, value);
     }
 
-    private Node insert(Node n, int x) {
-        if (n == null) return new Node(x);
-        if (x < n.x) n.left = insert(n.left, x);
-        if (x > n.x) n.right = insert(n.right, x);
-        return n;
+    private Node insert(Node node, int value) {
+        if (node == null) return new Node(value);
+        if (value < node.value) node.left = insert(node.left, value);
+        if (value > node.value) node.right = insert(node.right, value);
+        return node;
     }
 
-    public void delete(int x) {
-        root = delete(root, x);
+    public void delete(int value) {
+        root = delete(root, value);
     }
 
-    private Node delete(Node n, int x) {
-        if (n == null) return null;
+    private Node delete(Node node, int value) {
+        if (node == null) return null;
 
-        if (x < n.x) n.left = delete(n.left, x);
-        else if (x > n.x) n.right = delete(n.right, x);
+        if (value < node.value) node.left = delete(node.left, value);
+        else if (value > node.value) node.right = delete(node.right, value);
         else {
-            if (n.left == null) return n.right;
-            if (n.right == null) return n.left;
+            if (node.left == null) return node.right;
+            if (node.right == null) return node.left;
 
-            Node min = n.right;
-            while (min.left != null) min = min.left;
+            Node smallest = node.right;
+            while (smallest.left != null) smallest = smallest.left;
 
-            n.x = min.x;
-            n.right = delete(n.right, min.x);
+            node.value = smallest.value;
+            node.right = delete(node.right, smallest.value);
         }
-        return n;
+        return node;
     }
 
-    public boolean has(int x) {
-        Node n = root;
-        while (n != null) {
-            if (n.x == x) return true;
-            n = x < n.x ? n.left : n.right;
+    public boolean has(int value) {
+        Node node = root;
+        while (node != null) {
+            if (node.value == value) return true;
+            node = value < node.value ? node.left : node.right;
         }
         return false;
     }
 
-    public String next(int x) {
-        Node n = root;
-        Integer resultat = null;
+    public String next(int value) {
+        Node node = root;
+        Integer found = null;
 
-        while (n != null) {
-            if (n.x > x) {
-                resultat = n.x;
-                n = n.left;
-            } else n = n.right;
+        while (node != null) {
+            if (node.value > value) {
+                found = node.value;
+                node = node.left;
+            } else node = node.right;
         }
-        return resultat == null ? "none" : resultat.toString();
+        return found == null ? "none" : found.toString();
     }
 
-    public String prev(int x) {
-        Node n = root;
-        Integer resultat = null;
+    public String prev(int value) {
+        Node node = root;
+        Integer found = null;
 
-        while (n != null) {
-            if (n.x < x) {
-                resultat = n.x;
-                n = n.right;
-            } else n = n.left;
+        while (node != null) {
+            if (node.value < value) {
+                found = node.value;
+                node = node.right;
+            } else node = node.left;
         }
-        return resultat == null ? "none" : resultat.toString();
+        return found == null ? "none" : found.toString();
     }
 }
