@@ -3,22 +3,26 @@ package lapa7;
 public class lapa7_3
 {
 
-    public static int NOP(String x, String y) {
-        int n = x.length();
-        int m = y.length();
+    public static int NOP(String firstText, String secondText) {
+        int firstLength = firstText.length();
+        int secondLength = secondText.length();
 
-        int[][] dp = new int[n + 1][m + 1];
+        int[][] commonLength = new int[firstLength + 1][secondLength + 1];
 
-        for (int i = 1; i <= n; i++) {
-            for (int j = 1; j <= m; j++) {
+        for (int firstPos = 1; firstPos <= firstLength; firstPos++) {
+            for (int secondPos = 1; secondPos <= secondLength; secondPos++) {
 
-                if (x.charAt(i - 1) == y.charAt(j - 1)) {
-                    dp[i][j] = dp[i - 1][j - 1] + 1;
-                } else {
-                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                if (firstText.charAt(firstPos - 1) == secondText.charAt(secondPos - 1)) {
+                    commonLength[firstPos][secondPos] = commonLength[firstPos - 1][secondPos - 1] + 1;
+                } 
+                else 
+                {
+                    commonLength[firstPos][secondPos] = Math.max(
+                            commonLength[firstPos - 1][secondPos],
+                            commonLength[firstPos][secondPos - 1]);
                 }
             }
         }
-        return dp[n][m];
+        return commonLength[firstLength][secondLength];
     }
 }
