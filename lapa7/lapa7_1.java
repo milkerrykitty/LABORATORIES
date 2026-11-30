@@ -4,56 +4,56 @@ public class lapa7_1
 {
 
     public static Resultat solve(int[][] grid) {
-        int n = grid.length;
-        int m = grid[0].length;
+        int rowCount = grid.length;
+        int columnCount = grid[0].length;
 
-        long[][] maxCoens = new long[n][m];
-        char[][] path = new char[n][m];
+        long[][] bestCoins = new long[rowCount][columnCount];
+        char[][] direction = new char[rowCount][columnCount];
 
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
+        for (int row = 0; row < rowCount; row++) {
+            for (int column = 0; column < columnCount; column++) {
 
-                int coins = grid[i][j];
+                int coinsHere = grid[row][column];
 
-                if (i == 0 && j == 0) {
-                    maxCoens[i][j] = coins;
-                } else if (i == 0) {
-                    maxCoens[i][j] = maxCoens[i][j - 1] + coins;
-                    path[i][j] = 'R';
-                } else if (j == 0) {
-                    maxCoens[i][j] = maxCoens[i - 1][j] + coins;
-                    path[i][j] = 'D';
-                } else if (maxCoens[i][j - 1] >= maxCoens[i - 1][j])
+                if (row == 0 && column == 0) {
+                    bestCoins[row][column] = coinsHere;
+                } else if (row == 0) {
+                    bestCoins[row][column] = bestCoins[row][column - 1] + coinsHere;
+                    direction[row][column] = 'R';
+                } else if (column == 0) {
+                    bestCoins[row][column] = bestCoins[row - 1][column] + coinsHere;
+                    direction[row][column] = 'D';
+                } else if (bestCoins[row][column - 1] >= bestCoins[row - 1][column])
                 {
-                    maxCoens[i][j] = maxCoens[i][j - 1] + coins;
-                    path[i][j] = 'R';
+                    bestCoins[row][column] = bestCoins[row][column - 1] + coinsHere;
+                    direction[row][column] = 'R';
                 } else {
-                    maxCoens[i][j] = maxCoens[i - 1][j] + coins;
-                    path[i][j] = 'D';
+                    bestCoins[row][column] = bestCoins[row - 1][column] + coinsHere;
+                    direction[row][column] = 'D';
                 }
             }
         }
 
-        StringBuilder sb = new StringBuilder();
-        int i = n - 1;
-        int j = m - 1;
+        StringBuilder resultPath = new StringBuilder();
+        int row = rowCount - 1;
+        int column = columnCount - 1;
 
-        while (i > 0 || j > 0) {
-            char move = path[i][j];
-            sb.append(move);
+        while (row > 0 || column > 0) {
+            char step = direction[row][column];
+            resultPath.append(step);
 
-            if (move == 'R')
+            if (step == 'R')
             {
-                j--;
+                column--;
             } else
             {
-                i--;
+                row--;
             }
         }
 
-        sb.reverse();
+        resultPath.reverse();
 
-        return new Resultat(maxCoens[n - 1][m - 1], sb.toString());
+        return new Resultat(bestCoins[rowCount - 1][columnCount - 1], resultPath.toString());
     }
 
     public static class Resultat
