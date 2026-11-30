@@ -2,42 +2,43 @@ package lapa7;
 
 public class lapa7_2 {
 
-    public static int[] solve(int[] a) {
-        int n = a.length;
-        int[] dp = new int[n];
-        int[] prev = new int[n];
+    public static int[] solve(int[] numbers) {
+        int length = numbers.length;
+        int[] bestLength = new int[length];
+        int[] previousIndex = new int[length];
 
-        for (int i = 0; i < n; i++) {
-            dp[i] = 1;
-            prev[i] = -1;
+        for (int current = 0; current < length; current++) {
+            bestLength[current] = 1;
+            previousIndex[current] = -1;
 
-            for (int j = 0; j < i; j++) {
-                if (a[j] < a[i] && dp[j] + 1 > dp[i]) {
-                    dp[i] = dp[j] + 1;
-                    prev[i] = j;
+            for (int candidate = 0; candidate < current; candidate++) {
+                if (numbers[candidate] < numbers[current]
+                        && bestLength[candidate] + 1 > bestLength[current]) {
+                    bestLength[current] = bestLength[candidate] + 1;
+                    previousIndex[current] = candidate;
                 }
             }
         }
 
-        int max = 0;
-        int pos = 0;
+        int longestLength = 0;
+        int endIndex = 0;
 
-        for (int i = 0; i < n; i++) {
-            if (dp[i] > max) {
-                max = dp[i];
-                pos = i;
+        for (int current = 0; current < length; current++) {
+            if (bestLength[current] > longestLength) {
+                longestLength = bestLength[current];
+                endIndex = current;
             }
         }
 
-        int[] ans = new int[max];
-        int k = max - 1;
+        int[] result = new int[longestLength];
+        int fillIndex = longestLength - 1;
 
-        while (pos != -1) {
-            ans[k] = a[pos];
-            k--;
-            pos = prev[pos];
+        while (endIndex != -1) {
+            result[fillIndex] = numbers[endIndex];
+            fillIndex--;
+            endIndex = previousIndex[endIndex];
         }
 
-        return ans;
+        return result;
     }
 }
