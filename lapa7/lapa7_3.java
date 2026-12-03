@@ -17,9 +17,7 @@ public class lapa7_3
                 } 
                 else 
                 {
-                    commonLength[firstPos][secondPos] = Math.max(
-                            commonLength[firstPos - 1][secondPos],
-                            commonLength[firstPos][secondPos - 1]);
+                    commonLength[firstPos][secondPos] = Math.max(commonLength[firstPos - 1][secondPos], commonLength[firstPos][secondPos - 1]);
                 }
             }
         }
